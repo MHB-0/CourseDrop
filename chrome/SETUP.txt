@@ -1,0 +1,47 @@
+CourseDrop for NUST LMS  |  Chrome 116+  |  1.7.1
+
+Install
+1. Extract the archive and keep the extension in a permanent folder.
+   From the repository, use the chrome folder. It contains manifest.json.
+2. Open chrome://extensions and enable Developer mode.
+3. Click Load unpacked and select the folder containing manifest.json.
+4. Open CourseDrop from the Extensions menu and choose Set up sync.
+
+First sync
+1. Sign in at https://lms.nust.edu.pk/ in the same browser profile and
+   visit the dashboard. Use Find courses if a course is missing.
+2. Select the courses and choose a dedicated folder for course materials.
+   Keep it separate from the extension installation folder. CourseDrop can
+   read and write inside the folder you select. Grant editing access.
+3. Choose a check interval. Clear Download existing materials to start
+   with future uploads only. The initial check can still transfer data.
+4. Use Folder structure to create custom rules, then click Start syncing.
+   The browser needs to keep running. You can close the LMS tab.
+5. Open Course files to find missing downloads. If a reminder appears,
+   sign back in and visit the LMS dashboard.
+
+Chrome saves directly to the chosen directory. It leaves other browser
+downloads alone. Network-monitoring software may still respond to traffic.
+
+Optional Windows integration
+Sync and Download work without a helper. Open and Folder require the
+Windows helper and a supported file type. The installer compiles local
+C# source using the .NET Framework compiler and registers a native
+messaging host for your Windows user under %LOCALAPPDATA%\CourseDrop.
+You can inspect the scripts and source in Windows before installation.
+
+Copy your extension ID from chrome://extensions. In PowerShell, from the
+folder containing manifest.json, replace both example values below with
+your extension ID and the full path of your existing course folder.
+
+  .\Windows\Install.ps1 -ExtensionId 'YOUR_EXTENSION_ID' -SyncFolder 'D:\Courses\NUST LMS'
+
+Run the installer again if the ID or location changes. To remove just the
+helper, run the following from the same extension folder.
+
+  .\Windows\Uninstall.ps1
+
+Updates
+Keep the folder in place, update its contents and click Reload on
+chrome://extensions. Reopen CourseDrop and restore folder access if asked.
+Pause any other copy of CourseDrop using the same destination.

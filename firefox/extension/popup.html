@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CourseDrop</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="notch.js"></script>
+  <script type="module" src="ui.js"></script>
+</head>
+<body class="popup">
+  <header>
+  <div id="notch" hidden>
+    <button id="notchButton" type="button" aria-expanded="false" aria-controls="notchPanel" aria-label="Show sync details">
+      <span id="notchLabel">Last check</span>
+      <span class="lens" aria-hidden="true"></span>
+      <span id="notchValue"></span>
+    </button>
+    <section id="notchPanel" aria-label="Sync details" hidden>
+      <div class="notchDetails">
+        <div><strong id="notchFiles"></strong>Files saved</div>
+        <div><strong id="notchCourses"></strong>Courses</div>
+        <div><strong id="notchInterval"></strong>Interval</div>
+      </div>
+      <p id="notchInfo"></p>
+      <div class="between">
+        <button class="automatic" type="button" role="switch" aria-checked="false" id="notchAuto"><span>Auto-sync</span><span class="track" aria-hidden="true"></span></button>
+        <button id="notchSync" type="button">Sync now</button>
+      </div>
+    </section>
+  </div>
+    <div class="layout masthead">
+      <div class="brand"><img src="icons/mark.svg" alt="" width="38" height="38">CourseDrop</div>
+      <div class="utilities"><button class="icon" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button><button class="icon" data-command="settings" title="Settings" aria-label="Settings"><i data-i="settings"></i></button></div>
+    </div>
+  </header>
+  <main>
+    <div id="intro" hidden>
+      <h1>Organize your LMS files</h1>
+      <p>Save slides, assignments and readings in a separate folder for each NUST course.</p>
+      <button class="primary wide" data-command="settings">Set up sync <i data-i="arrow"></i></button>
+      <a class="link demo-popup" href="options.html?demo=1" target="_blank">Try demo without signing in <i data-i="arrow"></i></a>
+    </div>
+    <div id="ready" hidden>
+      <section class="activity">
+        <div class="counts">
+          <div><b data-count></b>Files saved</div>
+          <div><b data-selected></b>Courses</div>
+          <div><b data-interval></b>Check interval</div>
+        </div>
+        <div class="auto-line"><div><button type="button" class="automatic" role="switch" aria-checked="false" data-toggle><span>Auto-sync</span><span class="track" aria-hidden="true"></span></button><p data-detail></p></div></div>
+        <span data-status role="status" hidden></span>
+        <section data-progress hidden aria-label="File sync progress"></section>
+      </section>
+      <div data-session hidden role="status"></div>
+      <div data-error role="alert" hidden></div>
+      <div class="quick">
+        <button class="primary" data-command="manual"><i data-i="refresh"></i>Sync now</button>
+        <button class="primary" data-command="settings" id="fixFolder" hidden><i data-i="folder"></i>Check sync folder</button>
+        <a class="outline" href="library.html" target="_blank"><i data-i="folder"></i>Course files</a>
+      </div>
+      <div class="recents"><div class="subhead"><h2>Recent files</h2></div>
+      <div data-recent></div></div>
+    </div>
+    <div role="status" data-message hidden></div>
+  </main>
+  <footer><a href="https://lms.nust.edu.pk/" target="_blank" rel="noreferrer">NUST LMS <i data-i="external"></i></a>
+    <button class="link" data-command="settings" id="manage">Sync settings <i data-i="arrow"></i></button></footer>
+</body></html>

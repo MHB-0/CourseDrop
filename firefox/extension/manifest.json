@@ -1,0 +1,65 @@
+{
+  "manifest_version": 2,
+  "name": "CourseDrop for NUST LMS",
+  "version": "1.8.1",
+  "description": "Sync NUST LMS lectures and assignments by course. Save silently and check local files with the optional Windows helper.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "coursedrop-cfbab2aeaa98475980e0e2c36204d85e@coursedrop.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "authenticationInfo",
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "downloads",
+    "downloads.open",
+    "nativeMessaging",
+    "https://lms.nust.edu.pk/*",
+    "https://www.lms.nust.edu.pk/*"
+  ],
+  "background": {
+    "page": "background.html",
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "CourseDrop",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lms.nust.edu.pk/*",
+        "https://www.lms.nust.edu.pk/*"
+      ],
+      "js": [
+        "detect.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'self' https://lms.nust.edu.pk https://www.lms.nust.edu.pk; frame-src 'none'; base-uri 'none'; form-action 'none'"
+}

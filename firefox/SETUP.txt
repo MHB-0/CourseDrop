@@ -1,0 +1,50 @@
+CourseDrop for NUST LMS  |  Firefox desktop 140+  |  1.8.1
+
+Temporary installation
+1. Open about:debugging#/runtime/this-firefox in Firefox.
+2. Choose Load Temporary Add-on. In the extracted Windows bundle or the
+   repository's firefox folder, choose extension\manifest.json. You can
+   also select the standalone CourseDrop-Firefox-1.8.1.zip directly.
+3. Open CourseDrop from the Extensions menu.
+
+Firefox removes this unsigned test installation on restart. For everyday
+use on standard Firefox, use a Mozilla-signed version when available.
+
+Try it without signing in
+Choose Try demo. Keep both fictional courses selected and click Start
+syncing. Five real sample files go into Downloads/CourseDrop Demo.
+Click Sync now to see duplicate handling, then Add sample file to simulate
+a new upload. Simulate timeout and Restore demo session test the reminder.
+Exit demo returns to live settings. Sample downloads remain on disk.
+The demo simulates events and has no scheduled checks or Windows helper.
+
+Live sync
+1. Sign in at https://lms.nust.edu.pk/ in the same Firefox profile.
+   Visit the dashboard and open CourseDrop. Use Find courses if necessary.
+2. Review selected courses. In Choose folder, pick a method below.
+3. Adjust Folder structure and the check interval. Clear Download existing
+   materials to start with future uploads. The initial scan may transfer data.
+4. Click Start syncing. Keep Firefox running for scheduled checks. You can
+   close the LMS tab. If a reminder appears, sign in and visit the dashboard.
+
+Firefox downloads
+Choose a subfolder and select Use Firefox downloads. Download prompts
+may appear. Status relies on Firefox's download history, which cannot
+identify files from an existing Chrome folder. Clearing history or moving
+files can affect status. This mode cannot list unrelated local files.
+
+Optional Windows helper
+1. Extract the Firefox Windows bundle. Inspect the Windows folder. The
+   installer uses the .NET Framework compiler and registers a local native
+   messaging host for this Windows user. It runs on demand.
+2. Run Windows\Install.cmd and choose a dedicated local course folder.
+   The helper can inspect all files inside that folder. If you switch from
+   Chrome, pause Chrome sync first and keep matching course folder names.
+3. In CourseDrop choose Choose folder, then Connect linked folder. Use
+   the same location when reconnecting. The first check may fetch content
+   to compare files. Renamed or moved files may produce additional copies.
+4. Stop any active sync before running Windows\Remove.cmd to remove the
+   helper. Removing the extension alone leaves the helper installed.
+
+Version 1.8.1 uses a new add-on ID. If you used an earlier test version,
+pause it, run the current helper installer if applicable, and reconnect.

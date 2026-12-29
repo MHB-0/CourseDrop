@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CourseDrop · Sync settings</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="structure.css">
+  <script type="module" src="notch.js"></script>
+  <script type="module" src="ui.js"></script>
+</head>
+<body class="options settings">
+  <header>
+  <div id="notch" hidden>
+    <button id="notchButton" type="button" aria-expanded="false" aria-controls="notchPanel" aria-label="Show sync details">
+      <span id="notchLabel">Last check</span>
+      <span class="lens" aria-hidden="true"></span>
+      <span id="notchValue"></span>
+    </button>
+    <section id="notchPanel" aria-label="Sync details" hidden>
+      <div class="notchDetails">
+        <div><strong id="notchFiles"></strong>Files saved</div>
+        <div><strong id="notchCourses"></strong>Courses</div>
+        <div><strong id="notchInterval"></strong>Interval</div>
+      </div>
+      <p id="notchInfo"></p>
+      <div class="between">
+        <button class="automatic" type="button" role="switch" aria-checked="false" id="notchAuto"><span>Auto-sync</span><span class="track" aria-hidden="true"></span></button>
+        <button id="notchSync" type="button">Sync now</button>
+      </div>
+    </section>
+  </div>
+    <div class="layout masthead">
+      <div class="product"><div class="brand"><img src="icons/mark.svg" alt="" width="38" height="38">CourseDrop</div><a class="outside" href="https://lms.nust.edu.pk/" target="_blank" rel="noreferrer">NUST LMS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <nav class="topnav" aria-label="CourseDrop">
+        <a id="filesNav" href="library.html" target="_blank" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V8ZM3 10h18"/></svg>Course files</a>
+        <span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Sync settings</span>
+      </nav>
+      <div class="utilities">
+        <button class="icon" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="layout">
+      <div class="page-heading">
+        <div>
+          <h1 id="heading">Set up course sync</h1>
+          <p data-detail>Choose which course materials to save on this computer.</p>
+        </div>
+        <div id="actions" hidden>
+          <button type="button" class="automatic" role="switch" aria-checked="false" data-toggle><span>Auto-sync</span><span class="track" aria-hidden="true"></span></button>
+          <button class="primary" data-command="manual"><i data-i="refresh"></i>Sync now</button>
+        </div>
+      </div>
+      <section id="demoPanel" hidden aria-label="Demo controls">
+        <div><strong>Offline demo</strong><p id="demoInfo"></p><p id="demoCounts" role="status" hidden></p></div>
+        <div id="demoActions" hidden><button class="outline" data-command="addSample">Add sample file</button>
+          <button class="outline" data-command="expireSample">Simulate timeout</button></div>
+      </section>
+      <span data-status role="status" hidden></span>
+      <section data-progress hidden aria-label="File sync progress"></section>
+      <div data-session hidden role="status"></div>
+      <div data-error role="alert" hidden></div>
+      <div role="status" data-message hidden></div>
+      <div class="grid">
+        <div class="column">
+          <section class="panel">
+            <div class="between"><h2><i data-i="courses"></i>My courses</h2>
+              <button class="outline compact" data-command="discover"><i data-i="refresh"></i>Find courses</button></div>
+            <div id="demoEntry"><p><strong>Explore without signing in</strong>Try two sample courses offline.</p>
+              <a class="outline compact" href="options.html?demo=1">Try demo <i data-i="arrow"></i></a></div>
+            <div id="welcome">
+              <img src="icons/mark.svg" alt="" width="74" height="74">
+              <h3>Connect your dashboard</h3>
+              <p>Sign in to NUST LMS and open your dashboard in this browser. If it’s already open, refresh the tab.</p>
+              <a class="primary" href="https://lms.nust.edu.pk/" target="_blank" rel="noreferrer">Open NUST LMS <i data-i="external"></i></a>
+              <p class="small" id="waiting">Waiting for your LMS dashboard…</p>
+            </div>
+            <div id="choices" hidden>
+              <div class="captions"><span><input type="checkbox" id="all" aria-label="Select all courses"><label for="all" id="selectedLabel">Course</label></span><span>Folder name</span></div>
+              <div id="courses"></div>
+              <p class="small" id="hint">Missing a course? Open it on the LMS, then click Find courses.</p>
+            </div>
+            <label class="check"><input type="checkbox" id="autoAdd">Automatically include new courses</label>
+          </section>
+          <section class="panel" id="issues" hidden><h2><i data-i="alert"></i>Needs attention</h2><div id="problems"></div></section>
+          <section class="panel" id="history" hidden>
+            <div class="between"><h2><i data-i="history"></i>Recent files</h2><span class="small muted">Click a file to copy its path</span></div>
+            <div data-recent></div>
+          </section>
+        </div>
+        <div class="column preferences">
+          <section class="panel">
+            <h2><i data-i="folder"></i>Sync folder</h2>
+            <div class="destination">
+              <div class="between"><strong><i data-i="smallfolder"></i><span id="dirName">Choose a folder</span></strong><button class="link" data-command="choose">Choose folder</button></div>
+              <p class="small" id="folderHelp">Choose a dedicated folder for your courses.</p>
+              <button class="link" data-command="restore" hidden>Restore access <i data-i="arrow"></i></button>
+            </div>
+            <div class="structure-block">
+              <div class="between">
+                <button type="button" id="toggleTree" aria-expanded="false" aria-controls="folderTree"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>Folder structure</button>
+                <button type="button" class="link" id="editStructure" aria-haspopup="dialog" aria-label="Edit folder structure">Edit</button>
+              </div>
+              <div id="folderTree" hidden>
+                <div class="structure-tree" id="settingsTree"></div>
+                <button class="link" id="quickAddFolder" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add folder</button>
+                <p class="small" id="layoutHint">Changes apply to future saves only.</p>
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <h2><i data-i="adjust"></i>Preferences</h2>
+            <div class="schedule between"><label for="minutes">Check for updates</label>
+              <select id="minutes"><option value="15">Every 15 minutes</option><option value="30">Every 30 minutes</option><option value="60">Every hour</option><option value="180">Every 3 hours</option><option value="360">Every 6 hours</option></select>
+            </div>
+            <label class="check" id="first"><input type="checkbox" id="includeExisting">Download existing materials on the first check of each course</label>
+            <div class="alert-choice">
+              <label class="check"><input type="checkbox" id="notifyLogin" checked>Notify me when I need to sign in</label>
+              <p class="small">One desktop alert per expired session while Firefox and auto-sync are running.</p>
+              <button class="link" data-command="testNotification">Send test notification <i data-i="arrow"></i></button>
+              <p class="small" role="status" id="testResult" hidden></p>
+            </div>
+            <button class="wide primary" id="save" data-command="save">Start syncing</button>
+            <p class="small" id="advice">Keep Firefox running and stay signed in. Moodle may count opened materials as viewed.</p>
+          </section>
+        </div>
+      </div>
+      <footer class="between"><span><i data-i="lock"></i>Settings and file history stay in this browser.</span>
+        <span data-version></span><button class="link" data-command="disconnect" hidden>Disconnect and clear history</button>
+      </footer>
+    </div>
+  </main>
+  <dialog id="chooseMode" aria-labelledby="chooseTitle">
+    <div class="between"><h2 id="chooseTitle">Where to save</h2><button id="closePicker" class="link">Cancel</button></div>
+    <section>
+      <strong>Windows folder</strong>
+      <p>Save quietly, check existing files and see local extras. Run the included Windows installer once to link your course folder.</p>
+      <button class="primary" id="useHelper">Connect linked folder</button>
+      <p hidden role="alert" id="helperIssue"></p>
+    </section>
+    <section>
+      <strong>Firefox downloads</strong>
+      <p>Save inside Downloads without a helper. Firefox or your download manager may show pop-ups. File status uses download history.</p>
+      <label for="subfolder">Folder inside Downloads</label>
+      <input id="subfolder" type="text" maxlength="50" required value="NUST LMS - Firefox">
+      <button id="useDownloads" class="outline">Use Firefox downloads</button>
+    </section>
+  </dialog>
+
+  <dialog id="structureEditor" aria-labelledby="structureTitle">
+    <div class="structure-title">
+      <h2 id="structureTitle">Folder structure</h2>
+      <p class="small">Choose where new files go. Existing files stay in place.</p>
+    </div>
+    <div class="structure-body">
+      <div class="structure-controls">
+        <label for="layoutScope">Applies to</label>
+        <select id="layoutScope"></select>
+        <label for="layoutOrder">Organize by</label>
+        <select id="layoutOrder">
+          <option value="course">Course → Material type</option>
+          <option value="type">Material type → Course</option>
+          <option value="flat">Course only</option>
+        </select>
+        <div class="custom-section">
+          <div class="between">
+            <h3>Custom folders</h3>
+            <button id="addFolder" class="outline" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add folder</button>
+          </div>
+          <div class="custom-head" id="customHead" hidden><span>Folder path</span><span>Keywords (optional)</span></div>
+          <div id="customList"></div>
+          <p class="small" id="customHelp" hidden>Separate keywords with commas. The first matching folder wins. Leave keywords blank for your own files.</p>
+        </div>
+        <div id="pathControls">
+          <div class="path-heading"><span>Material type</span><span>Folder path</span></div>
+          <div id="layoutPaths"></div>
+          <p id="routeHelp" class="small">Use / for subfolders, like Notes/Slides. Give two types the same path to group them. Leave a path blank to save directly in the course folder.</p>
+        </div>
+        <p id="flatHelp" class="small" hidden>Files that don’t match a custom folder go directly in the course folder.</p>
+      </div>
+      <div class="structure-sample">
+        <div class="sample-content">
+          <h3>Preview</h3>
+          <div id="layoutTree" class="structure-tree"></div>
+          <p id="scopeHelp" class="small"></p>
+        </div>
+      </div>
+    </div>
+    <p id="layoutError" role="alert" hidden></p>
+    <div class="structure-bottom">
+      <button type="button" class="link" id="resetStructure">Restore defaults</button>
+      <div class="row"><button type="button" class="outline" id="cancelStructure">Cancel</button><button type="button" class="primary" id="applyStructure">Apply</button></div>
+    </div>
+  </dialog>
+  <dialog id="confirm"><h2>Disconnect CourseDrop?</h2><p>This stops syncing and clears settings and file history. Downloaded files stay on your computer. A new setup can download them again.</p>
+    <div class="row"><button class="outline" id="cancel">Cancel</button><button class="primary" id="clear">Disconnect</button></div>
+  </dialog>
+</body></html>

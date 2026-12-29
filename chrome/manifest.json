@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "CourseDrop for NUST LMS",
+  "short_name": "CourseDrop",
+  "version": "1.7.1",
+  "description": "Silently save NUST LMS files and assignment briefs into a folder you choose, sorted by course and material type.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "alarms", "offscreen", "notifications", "nativeMessaging"],
+  "host_permissions": ["https://lms.nust.edu.pk/*", "https://www.lms.nust.edu.pk/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "CourseDrop", "default_popup": "popup.html" },
+  "icons": { "16":"icons/16.png", "32":"icons/32.png", "48":"icons/48.png", "128":"icons/128.png" },
+  "options_page": "options.html",
+  "content_scripts": [{
+    "matches": ["https://lms.nust.edu.pk/*", "https://www.lms.nust.edu.pk/*"],
+    "js": ["detect.js"],
+    "run_at": "document_idle"
+  }],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; connect-src 'self' https://lms.nust.edu.pk https://www.lms.nust.edu.pk; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

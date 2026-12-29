@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CourseDrop · Course files</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="library.css">
+  <script type="module" src="notch.js"></script>
+  <script type="module" src="library.js"></script>
+</head>
+<body class="options library">
+  <header>
+  <div id="notch" hidden>
+    <button id="notchButton" type="button" aria-expanded="false" aria-controls="notchPanel" aria-label="Show sync details">
+      <span id="notchLabel">Last check</span>
+      <span class="lens" aria-hidden="true"></span>
+      <span id="notchValue"></span>
+    </button>
+    <section id="notchPanel" aria-label="Sync details" hidden>
+      <div class="notchDetails">
+        <div><strong id="notchFiles"></strong>Files saved</div>
+        <div><strong id="notchCourses"></strong>Courses</div>
+        <div><strong id="notchInterval"></strong>Interval</div>
+      </div>
+      <p id="notchInfo"></p>
+      <div class="between">
+        <button class="automatic" type="button" role="switch" aria-checked="false" id="notchAuto"><span>Auto-sync</span><span class="track" aria-hidden="true"></span></button>
+        <button id="notchSync" type="button">Sync now</button>
+      </div>
+    </section>
+  </div>
+    <div class="layout masthead">
+      <div class="product"><div class="brand"><img src="icons/mark.svg" alt="" width="38" height="38">CourseDrop</div><a class="outside" href="https://lms.nust.edu.pk/" target="_blank" rel="noreferrer">NUST LMS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <nav class="topnav" aria-label="CourseDrop">
+        <span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V8ZM3 10h18"/></svg>Course files</span>
+        <button id="settings" title="Sync settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Sync settings</button>
+      </nav>
+      <div class="utilities">
+        <button class="icon" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="layout">
+      <div class="page-heading">
+        <div><h1>Course files</h1><p id="info" role="status">Reading your course list…</p></div>
+        <button class="outline" id="rescan" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M4.8 9a8 8 0 0 1 14.8-.8L20 11M4 13l.6 2.5a8 8 0 0 0 14.7-.5"/></svg>
+            Refresh folder
+          </button>
+      </div>
+      <div id="warning" role="status" hidden></div>
+      <section class="browser" aria-label="File lists">
+        <div class="tools">
+          <div class="picker">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V8ZM3 10h18"/></svg>
+            <select id="course" aria-label="Course"></select>
+          </div>
+          <div class="query">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input type="search" id="query" placeholder="Search files or folders" aria-label="Search files or folders" aria-keyshortcuts="/">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <select id="status" aria-label="Download status">
+            <option value="">All statuses</option><option value="synced">Synced</option>
+            <option value="missing">Not downloaded</option>
+            <option value="failed">Check failed</option><option value="unknown">Unverified</option>
+          </select>
+
+        </div>
+        <div class="between overview">
+          <nav aria-label="File source">
+            <button data-list="lms" aria-pressed="true">LMS files <b>0</b></button>
+            <button data-list="extra" aria-pressed="false">Extra files <b>0</b></button>
+            <button data-list="earlier" aria-pressed="false" hidden>Earlier saves <b>0</b></button>
+          </nav>
+          <p id="summary" aria-live="polite"></p>
+        </div>
+        <div class="head"><span>File and location</span><span>Status</span><span>Actions</span></div>
+        <ul id="items" aria-label="Files"></ul>
+        <p class="empty" id="empty">Checking files…</p>
+      </section>
+      <footer class="between"><span id="privacy">Paths start at your sync folder. CourseDrop checks local files on this computer.</span><span data-version></span></footer>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body></html>
