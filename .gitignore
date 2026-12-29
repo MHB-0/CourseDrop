@@ -1,0 +1,29 @@
+# Local browser and build files
+_metadata/
+node_modules/
+dist/
+*.zip
+*.xpi
+*.crx
+*.exe
+*.pdb
+*.log
+*.tmp
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Personal files and test profiles
+Downloads/
+profiles/
+work/
+outputs/
+binding.txt
+host.json
