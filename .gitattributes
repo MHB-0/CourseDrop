@@ -1,0 +1,7 @@
+chrome/** -text
+firefox/** -text
+*.png binary
+*.woff2 binary
+*.otf binary
+*.md text eol=lf
+*.mjs text eol=lf
