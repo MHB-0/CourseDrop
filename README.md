@@ -1,5 +1,25 @@
 # CourseDrop for NUST LMS
 
+<p align="center">
+  <a href="https://github.com/MHB-0/CourseDrop/releases/download/v1.8.1/CourseDrop-Chrome-1.7.1.zip">
+    <img src="https://img.shields.io/badge/Download_Chrome-1.7.1-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Chrome">
+  </a>
+  <a href="https://github.com/MHB-0/CourseDrop/releases/download/v1.8.1/CourseDrop-Firefox-1.8.1.zip">
+    <img src="https://img.shields.io/badge/Download_Firefox-1.8.1-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Download Firefox">
+  </a>
+  <a href="https://github.com/MHB-0/CourseDrop/releases/latest">
+    <img src="https://img.shields.io/badge/All_Downloads-181717?style=for-the-badge&logo=github&logoColor=white" alt="All Downloads">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/downloads/MHB-0/CourseDrop/total?style=flat-square&color=black" alt="Downloads">
+  <img src="https://img.shields.io/github/stars/MHB-0/CourseDrop?style=flat-square&color=black" alt="Stars">
+  <img src="https://img.shields.io/github/last-commit/MHB-0/CourseDrop?style=flat-square&color=black" alt="Last commit">
+</p>
+
+> Firefox requires temporary installation until a Mozilla-signed build is available.
+
 Save lecture slides, assignment briefs and lab files to the right course folder as instructors post them. CourseDrop checks selected courses on a schedule while your browser is running. You can close the LMS tab.
 
 **[Set up Chrome](chrome/SETUP.txt) · [Set up Firefox](firefox/SETUP.txt) · [Customize folders](docs/guide.md) · [Privacy](PRIVACY.md)**
